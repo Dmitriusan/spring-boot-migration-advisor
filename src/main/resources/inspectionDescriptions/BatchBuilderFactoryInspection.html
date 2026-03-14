@@ -1,0 +1,26 @@
+<html>
+<body>
+<p>Reports usage of <code>JobBuilderFactory</code> and <code>StepBuilderFactory</code>,
+which were removed in Spring Batch 5.2 / Spring Boot 4.</p>
+
+<p>These factories were deprecated in Spring Batch 5.0. Use the constructors
+<code>new JobBuilder(name, jobRepository)</code> and
+<code>new StepBuilder(name, jobRepository)</code> directly.</p>
+
+<p><b>Example (error):</b></p>
+<pre>
+@Autowired
+private JobBuilderFactory jobBuilderFactory;
+
+Job job = jobBuilderFactory.get("myJob").start(step).build();
+</pre>
+
+<p><b>Migrated:</b></p>
+<pre>
+@Autowired
+private JobRepository jobRepository;
+
+Job job = new JobBuilder("myJob", jobRepository).start(step).build();
+</pre>
+</body>
+</html>

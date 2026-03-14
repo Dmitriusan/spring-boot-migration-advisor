@@ -1,0 +1,14 @@
+.gradle/
+build/
+bin/
+.idea/
+*.iml
+out/
+.intellijPlatform/
+
+# AI agent instruction files
+AGENTS.md
+.github/copilot-instructions.md
+.gemini/
+.cursorrules
+.windsurfrules

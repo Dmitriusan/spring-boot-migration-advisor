@@ -1,0 +1,22 @@
+<html>
+<body>
+<p>Reports deprecated or removed Spring Boot properties in
+<code>application.properties</code> files.</p>
+
+<p>Spring Boot 4 renames several property namespaces. The most common is
+<code>spring.redis.*</code> → <code>spring.data.redis.*</code>, deprecated
+in Boot 3.0 and removed in Boot 4.0.</p>
+
+<p><b>Example (error):</b></p>
+<pre>
+spring.redis.host=localhost
+spring.redis.port=6379
+</pre>
+
+<p><b>Migrated:</b></p>
+<pre>
+spring.data.redis.host=localhost
+spring.data.redis.port=6379
+</pre>
+</body>
+</html>

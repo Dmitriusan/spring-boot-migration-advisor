@@ -1,0 +1,27 @@
+<html>
+<body>
+<p>Reports classes extending <code>WebSecurityConfigurerAdapter</code>, which was
+removed in Spring Security 6 / Spring Boot 3.</p>
+
+<p>The adapter-based configuration must be replaced with component-based
+<code>SecurityFilterChain</code> <code>@Bean</code> methods.</p>
+
+<p><b>Example (error):</b></p>
+<pre>
+@Configuration
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+    @Override
+    protected void configure(HttpSecurity http) { ... }
+}
+</pre>
+
+<p><b>Migrated:</b></p>
+<pre>
+@Configuration
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) { ... }
+}
+</pre>
+</body>
+</html>

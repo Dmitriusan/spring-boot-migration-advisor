@@ -1,0 +1,13 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <localInspection
+                groupPath="Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.irrationalways.springmigrate.inspections.DeprecatedPropertyInspection"
+                displayName="Deprecated/removed Spring Boot properties"
+                shortName="DeprecatedPropertyInspection"
+        />
+    </extensions>
+</idea-plugin>

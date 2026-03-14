@@ -1,0 +1,21 @@
+<html>
+<body>
+<p>Reports auto-configuration entries in <code>META-INF/spring.factories</code>,
+which is no longer supported in Spring Boot 4.</p>
+
+<p>Auto-configuration classes must be registered in
+<code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>
+(one class per line, no key prefix).</p>
+
+<p><b>Example (error — spring.factories):</b></p>
+<pre>
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+  com.example.MyAutoConfiguration
+</pre>
+
+<p><b>Migrated (AutoConfiguration.imports):</b></p>
+<pre>
+com.example.MyAutoConfiguration
+</pre>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<html>
+<body>
+<p>Reports usage of deprecated <code>RestTemplate</code> methods
+(<code>exchange()</code>, <code>getForObject()</code>, <code>postForEntity()</code>, etc.).</p>
+
+<p>Spring Boot 4 recommends migrating to <code>RestClient</code> (synchronous)
+or <code>WebClient</code> (reactive). <code>RestTemplate</code> remains functional
+but its convenience methods are deprecated.</p>
+
+<p><b>Example (warning):</b></p>
+<pre>
+ResponseEntity&lt;String&gt; response = restTemplate.exchange(
+    url, HttpMethod.GET, entity, String.class);
+</pre>
+
+<p><b>Migrated (RestClient):</b></p>
+<pre>
+String body = restClient.get()
+    .uri(url)
+    .retrieve()
+    .body(String.class);
+</pre>
+</body>
+</html>

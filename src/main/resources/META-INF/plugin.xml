@@ -1,0 +1,130 @@
+<idea-plugin>
+    <id>com.irrationalways.springmigrate</id>
+    <name>Spring Boot Migration Advisor</name>
+    <vendor email="hello@irrationalways.com" url="https://irrationalways.com">IrrationalWays</vendor>
+
+    <description><![CDATA[
+<p><b>Upgrade Spring Boot with confidence — catch breaking changes before they break your build.</b></p>
+
+<p>Spring Boot Migration Advisor detects deprecated and removed APIs, properties,
+and patterns <i>as you type</i>. It combines deterministic inspections for known
+breaking changes with optional AI-powered advice for ambiguous migration decisions.</p>
+
+<h3>What It Detects (Spring Boot 3.x → 4.0)</h3>
+<ul>
+  <li><b>Deprecated Security DSL</b> — <code>authorizeRequests()</code>, <code>antMatchers()</code>,
+  <code>mvcMatchers()</code> removed in Spring Security 7.</li>
+  <li><b>WebSecurityConfigurerAdapter</b> — removed class, must use
+  <code>SecurityFilterChain</code> @Bean.</li>
+  <li><b>Deprecated properties</b> — <code>spring.redis.*</code> → <code>spring.data.redis.*</code>
+  and other renamed/removed properties in <code>application.properties</code>.</li>
+  <li><b>spring.factories auto-config</b> — removed mechanism, must use
+  <code>AutoConfiguration.imports</code>.</li>
+  <li><b>RestTemplate deprecations</b> — <code>exchange()</code>, <code>getForObject()</code>,
+  etc. deprecated in favor of RestClient.</li>
+  <li><b>Spring Batch factory removal</b> — <code>JobBuilderFactory</code>,
+  <code>StepBuilderFactory</code> removed in Batch 5.2.</li>
+</ul>
+
+<h3>AI Migration Advisor (optional)</h3>
+<ul>
+  <li>Connect your own AI (OpenAI, Anthropic, or any OpenAI-compatible endpoint)</li>
+  <li>AI analyzes ambiguous cases and suggests migration approaches</li>
+  <li>Preview-only — AI never modifies your code directly</li>
+  <li>Code is sent <b>only</b> to your chosen AI provider — no third-party servers involved</li>
+  <li>API key stored in your OS keychain (macOS Keychain, Linux Secret Service, Windows Credential Manager) — never in plain text</li>
+</ul>
+
+<h3>Key Features</h3>
+<ul>
+  <li>6 real-time inspections for the most impactful Boot 4 breaking changes</li>
+  <li>13 deterministic migration rules covering Security, Hibernate, properties, and more</li>
+  <li>Works with both Maven and Gradle projects</li>
+  <li>Zero configuration for inspections — install and it works</li>
+  <li>AI features are entirely optional — the plugin is fully functional without them</li>
+</ul>
+
+<h3>Privacy</h3>
+<p>This plugin collects no data and makes no network requests unless you explicitly
+enable the AI advisor. When enabled, code snippets are sent exclusively to the
+AI provider endpoint you configure. Your API key is stored securely in your
+operating system's credential store — it is never written to disk in plain text
+or transmitted to anyone other than your chosen AI provider.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+<h3>0.1.0 — Initial Release</h3>
+<ul>
+  <li>6 inspections: deprecated Security DSL, WebSecurityConfigurerAdapter,
+  deprecated properties, spring.factories auto-config, RestTemplate deprecations,
+  Spring Batch factory removal</li>
+  <li>13 deterministic migration rules for Spring Boot 3.x → 4.0</li>
+  <li>AI advisor integration (OpenAI, Anthropic, custom endpoints)</li>
+  <li>Spring Boot version auto-detection (Maven and Gradle)</li>
+  <li>Compatible with IntelliJ IDEA 2024.3 through 2025.3.x</li>
+</ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+    <depends optional="true" config-file="properties-inspections.xml">com.intellij.properties</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Java inspections -->
+        <localInspection
+                language="JAVA"
+                groupPath="Java,Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.irrationalways.springmigrate.inspections.DeprecatedSecurityDslInspection"
+                displayName="Deprecated Spring Security DSL (removed in Boot 4)"
+                shortName="DeprecatedSecurityDslInspection"
+        />
+        <localInspection
+                language="JAVA"
+                groupPath="Java,Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.irrationalways.springmigrate.inspections.WebSecurityConfigurerAdapterInspection"
+                displayName="WebSecurityConfigurerAdapter usage (removed in Boot 3+)"
+                shortName="WebSecurityConfigurerAdapterInspection"
+        />
+        <localInspection
+                language="JAVA"
+                groupPath="Java,Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="WARNING"
+                implementationClass="com.irrationalways.springmigrate.inspections.DeprecatedRestTemplateInspection"
+                displayName="RestTemplate methods deprecated in favor of RestClient"
+                shortName="DeprecatedRestTemplateInspection"
+        />
+        <localInspection
+                language="JAVA"
+                groupPath="Java,Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.irrationalways.springmigrate.inspections.BatchBuilderFactoryInspection"
+                displayName="Spring Batch builder factory removed in Batch 5.2"
+                shortName="BatchBuilderFactoryInspection"
+        />
+
+        <!-- File-level inspections (not language-specific) -->
+        <localInspection
+                groupPath="Spring Boot"
+                groupName="Migration (Boot 3→4)"
+                enabledByDefault="true"
+                level="ERROR"
+                implementationClass="com.irrationalways.springmigrate.inspections.SpringFactoriesAutoConfigInspection"
+                displayName="spring.factories auto-configuration (removed in Boot 4)"
+                shortName="SpringFactoriesAutoConfigInspection"
+        />
+
+        <!-- Settings -->
+        <applicationService
+                serviceImplementation="com.irrationalways.springmigrate.advisor.AiAdvisorSettings"/>
+    </extensions>
+</idea-plugin>

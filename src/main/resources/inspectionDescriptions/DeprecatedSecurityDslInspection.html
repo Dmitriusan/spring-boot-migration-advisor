@@ -1,0 +1,24 @@
+<html>
+<body>
+<p>Reports usage of deprecated Spring Security DSL methods that are removed
+in Spring Security 7 / Spring Boot 4.</p>
+
+<p><code>authorizeRequests()</code> is replaced by <code>authorizeHttpRequests()</code>,
+which uses the new <code>AuthorizationManager</code> API. Similarly,
+<code>antMatchers()</code>, <code>mvcMatchers()</code>, and <code>regexMatchers()</code>
+are replaced by <code>requestMatchers()</code>.</p>
+
+<p><b>Example (error):</b></p>
+<pre>
+http.authorizeRequests()
+    .antMatchers("/api/**").authenticated()
+</pre>
+
+<p><b>Migrated:</b></p>
+<pre>
+http.authorizeHttpRequests(auth -> auth
+    .requestMatchers("/api/**").authenticated()
+)
+</pre>
+</body>
+</html>
